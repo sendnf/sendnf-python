@@ -1,0 +1,76 @@
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[project]
+name = "sendnf"
+version = "0.1.0"
+description = "Cliente oficial da API do SendNF: emita NFS-e, NFC-e e NF-e (nota fiscal eletrônica) pelo seu sistema em Python, com pré-emissão, webhooks assinados e ambiente de teste."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "SendNF", email = "suporte@sendnf.com" }]
+keywords = [
+  "nfse",
+  "nfs-e",
+  "nota fiscal",
+  "nota fiscal eletronica",
+  "nfe",
+  "nfce",
+  "emissor",
+  "sefaz",
+  "api",
+  "sdk",
+  "brasil",
+  "reforma tributaria",
+  "ibs",
+  "cbs",
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Natural Language :: Portuguese (Brazilian)",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Office/Business :: Financial :: Accounting",
+  "Typing :: Typed",
+]
+dependencies = [
+  "httpx>=0.23,<1",
+  "pydantic>=2.5,<3",
+]
+
+[project.urls]
+Homepage = "https://github.com/sendnf/sendnf-python"
+Documentation = "https://sendnf.com/desenvolvedores/api/"
+Source = "https://github.com/sendnf/sendnf-python"
+Issues = "https://github.com/sendnf/sendnf-python/issues"
+
+[dependency-groups]
+dev = [
+  "pytest>=8",
+  "mypy>=1.10",
+  "twine>=5",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/sendnf"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src/sendnf", "tests", "README.md", "LICENSE", "pyproject.toml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.mypy]
+strict = true
+plugins = ["pydantic.mypy"]
+files = ["src/sendnf"]
