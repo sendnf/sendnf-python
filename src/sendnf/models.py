@@ -83,6 +83,7 @@ __all__ = [
     "Problem",
     "AssessmentRoute",
     "Totals",
+    "ValueOrigin",
     "Assessment",
     "DocumentTaker",
     "DocumentItem",
@@ -761,6 +762,19 @@ class Totals(_Model):
     total: int
 
 
+class ValueOrigin(_Model):
+    """De onde veio um valor da conferência."""
+
+    source: str
+    """informado (no pedido), configuracao (configuração salva da empresa), lei (fórmula da lei) ou sugestao (escolha do motor)."""
+    basis: Optional[str] = None
+    """Base legal, quando a origem é a lei (ex.: LC 116/2003, art. 3º, caput)."""
+    reference: Optional[str] = None
+    """A conta (lei), a configuração usada ou a fonte da sugestão."""
+    date: Optional[str] = None
+    """Data da fonte da sugestão (AAAA-MM-DD)."""
+
+
 class Assessment(_Model):
     """Conferência antes do envio (preview) e a que acompanha a nota emitida."""
 
@@ -774,6 +788,8 @@ class Assessment(_Model):
     totals: Totals
     taxes: Dict[str, Any]
     """Valores dos tributos com os dados que a empresa informou (centavos), conferidos pela lei e pelas tabelas oficiais."""
+    origins: Dict[str, ValueOrigin] = Field(default_factory=dict)
+    """Origem de cada valor; chave = caminho do campo nesta resposta (totals.total, taxes.iss_rate_bp...). Só metadado."""
     xml: Optional[str]
 
 
