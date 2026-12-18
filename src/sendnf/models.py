@@ -25,6 +25,7 @@ __all__ = [
     # entradas
     "Address",
     "Taker",
+    "Intermediary",
     "Line",
     "PropertyAddress",
     "PropertyUnit",
@@ -95,6 +96,7 @@ __all__ = [
     "Cancellation",
     "LastError",
     "DocumentUrls",
+    "FieldNotSent",
     "FiscalDocument",
     "DocumentList",
     "DocumentEvent",
@@ -212,6 +214,24 @@ class Taker(_Model):
     """Cliente no exterior sem NIF: 1 = dispensado do NIF, 2 = o país não exige."""
     email: Optional[str] = None
     """Se informado, o SendNF envia o PDF e o XML para este e-mail."""
+    phone: Optional[str] = None
+    municipal_registration: Optional[str] = None
+    """Inscrição municipal do tomador (só no Brasil, com CPF/CNPJ): de 1 a 15 letras ou números."""
+    address: Optional[Address] = None
+
+
+class Intermediary(_Model):
+    """Intermediário do serviço: quem intermediou a prestação (grupo interm da NFS-e Nacional). Nunca a própria empresa nem o tomador."""
+
+    name: str
+    document: Optional[str] = None
+    """CPF ou CNPJ (obrigatório no Brasil). Intermediário no exterior usa ``nif``."""
+    nif: Optional[str] = None
+    no_nif_reason: Optional[Literal["1", "2"]] = None
+    """Intermediário no exterior sem NIF: 1 = dispensado do NIF, 2 = o país não exige."""
+    municipal_registration: Optional[str] = None
+    """Inscrição municipal (só no Brasil): de 1 a 15 letras ou números."""
+    email: Optional[str] = None
     phone: Optional[str] = None
     address: Optional[Address] = None
 
@@ -332,6 +352,15 @@ class _NfseFields(_Model):
     simulation: Optional[Literal["allow", "never"]] = None
     """Só no modo Teste: "never" devolve a falha do ambiente de teste do governo em vez de simular a nota."""
     taker: Optional[Taker] = None
+    intermediary: Optional[Intermediary] = None
+    order_number: Optional[str] = None
+    """Número do pedido do cliente (até 60): sai na nota (xPed no Sistema Nacional; "Pedido: X" onde o leiaute não tem o campo)."""
+    order_items: Optional[List[str]] = None
+    """Itens do pedido (até 99, cada um até 60), só com order_number: gItemPed/xItemPed."""
+    document_reference: Optional[str] = None
+    """Documento de referência (até 255): contrato, chave ou número de outra nota que subsidia esta (docRef)."""
+    additional_info: Optional[str] = None
+    """Informações complementares da NFS-e (até 2.000 caracteres)."""
     items: Optional[List[Line]] = None
     condominium: Optional[NfseCondominium] = None
     property: Optional[NfseProperty] = None
@@ -882,6 +911,17 @@ class DocumentUrls(_Model):
     public_expires_at: Optional[str] = None
 
 
+class FieldNotSent(_Model):
+    """Campo preenchido que não foi para a nota naquela forma de emissão."""
+
+    field: str
+    """O campo do pedido (taker.phone, iss_rate...)."""
+    label: str
+    """O campo em palavras simples (telefone do cliente)."""
+    reason: str
+    """Por que não foi, em linguagem simples."""
+
+
 class FiscalDocument(_Model):
     id: str
     object: str
@@ -933,6 +973,8 @@ class FiscalDocument(_Model):
     last_error: Optional[LastError]
     """Por que a última tentativa não chegou ao órgão (não respondeu, ou o gateway caiu)."""
     urls: DocumentUrls
+    fields_not_sent: Optional[List[FieldNotSent]] = None
+    """Só no detalhe da nota (e no cancelamento): o que foi preenchido e não foi para a nota; vazio quando saiu completa."""
     delivered_at: Optional[str] = None
     authorized_at: Optional[str]
     cancelled_at: Optional[str]
