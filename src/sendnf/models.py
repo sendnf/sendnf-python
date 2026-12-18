@@ -30,6 +30,7 @@ __all__ = [
     "PropertyAddress",
     "PropertyUnit",
     "NfseProperty",
+    "NfseMovableGood",
     "NfseConstruction",
     "NfseEvent",
     "CondominiumChargeDetail",
@@ -266,6 +267,17 @@ class NfseProperty(_Model):
     units: List[PropertyUnit]
 
 
+class NfseMovableGood(_Model):
+    """Bem móvel alugado: locação de bens móveis (99.04.01), de 1 a 1.000 por nota."""
+
+    ncm: str
+    """NCM do bem, 8 dígitos (ex.: 86090000 contêiner)."""
+    description: str
+    """Descrição do bem (até 150 caracteres)."""
+    quantity: int
+    """Quantidade desse bem (1 a 999)."""
+
+
 class NfseConstruction(_Model):
     """Obra: códigos de construção civil. Informe só um entre work_code, cib e address."""
 
@@ -364,6 +376,8 @@ class _NfseFields(_Model):
     items: Optional[List[Line]] = None
     condominium: Optional[NfseCondominium] = None
     property: Optional[NfseProperty] = None
+    movable_goods: Optional[List[NfseMovableGood]] = None
+    """Bens alugados: obrigatório na locação de bens móveis (99.04.01, E0963), proibido nos outros códigos."""
     construction: Optional[NfseConstruction] = None
     event: Optional[NfseEvent] = None
     service_code: Optional[str] = None
