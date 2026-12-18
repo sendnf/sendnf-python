@@ -826,6 +826,8 @@ class DocumentTaker(_Model):
     document: Optional[str]
     name: str
     email: Optional[str]
+    phone: Optional[str] = None
+    """Telefone do cliente da nota, quando informado na emissão."""
 
 
 class DocumentItem(_Model):
