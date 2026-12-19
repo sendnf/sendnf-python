@@ -703,6 +703,7 @@ class CompanyUpdateInput(_Model):
     nfse_series: Optional[str] = None
     nfce_series: Optional[str] = None
     send_to_taker: Optional[bool] = None
+    whatsapp_to_taker: Optional[bool] = None
     emits_nfce: Optional[bool] = None
     municipal_ws_user: Optional[str] = None
     municipal_authority_cnpj: Optional[str] = None
@@ -1167,6 +1168,8 @@ class Company(_Model):
     nfse_series: Optional[str] = None
     nfce_series: Optional[str] = None
     send_to_taker: Optional[bool] = None
+    whatsapp_to_taker: Optional[bool] = None
+    whatsapp_to_taker_available: Optional[bool] = None  # só leitura: o envio pelo WhatsApp está ligado no servidor
     emits_nfce: Optional[bool] = None
     municipal_ws_user: Optional[str] = None
     municipal_authority_cnpj: Optional[str] = None
