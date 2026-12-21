@@ -704,6 +704,10 @@ class CompanyUpdateInput(_Model):
     nfce_series: Optional[str] = None
     send_to_taker: Optional[bool] = None
     whatsapp_to_taker: Optional[bool] = None
+    whatsapp_to_taker_message: Optional[str] = None  # texto da mensagem ao tomador; {tomador} {empresa} {valor} {numero} {link_pdf} {link_xml}
+    whatsapp_to_company: Optional[bool] = None  # cópia da nota ao WhatsApp da própria empresa (PDF e XML)
+    whatsapp_company_phone: Optional[str] = None  # WhatsApp que recebe a cópia; sem ele a cópia não sai
+    whatsapp_company_message: Optional[str] = None  # texto da cópia à empresa, mesmas variáveis
     emits_nfce: Optional[bool] = None
     municipal_ws_user: Optional[str] = None
     municipal_authority_cnpj: Optional[str] = None
@@ -1169,6 +1173,10 @@ class Company(_Model):
     nfce_series: Optional[str] = None
     send_to_taker: Optional[bool] = None
     whatsapp_to_taker: Optional[bool] = None
+    whatsapp_to_taker_message: Optional[str] = None
+    whatsapp_to_company: Optional[bool] = None
+    whatsapp_company_phone: Optional[str] = None
+    whatsapp_company_message: Optional[str] = None
     whatsapp_to_taker_available: Optional[bool] = None  # só leitura: o envio pelo WhatsApp está ligado no servidor
     emits_nfce: Optional[bool] = None
     municipal_ws_user: Optional[str] = None
