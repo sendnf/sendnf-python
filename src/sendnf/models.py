@@ -115,6 +115,8 @@ __all__ = [
     "CompanySecrets",
     "ReadinessNfse",
     "ReadinessNfce",
+    "OfficeCertificate",
+    "OfficeCertificateNotice",
     "GovernmentTestTransmission",
     "ChecklistItem",
     "Readiness",
@@ -1137,6 +1139,21 @@ class ChecklistItem(_Model):
     guide: Optional[Guide] = None
 
 
+class OfficeCertificateNotice(_Model):
+    reason: str
+    message: str
+
+
+class OfficeCertificate(_Model):
+    """Se a nota comum sai pela procuração (certificado do escritório), precisa do A1 da empresa ou falta um dado."""
+
+    status: str
+    reason: str
+    message: str
+    linked: bool
+    notices: List[OfficeCertificateNotice]
+
+
 class Readiness(_Model):
     """O que ainda falta para emitir NFS-e e NFC-e, com guias."""
 
@@ -1145,6 +1162,7 @@ class Readiness(_Model):
     government_test_transmission: Optional[GovernmentTestTransmission] = None
     certificate: Optional[Dict[str, Any]] = None
     checklist: List[ChecklistItem]
+    office_certificate: Optional[OfficeCertificate] = None
 
 
 class Company(_Model):
