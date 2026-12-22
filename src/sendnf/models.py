@@ -31,6 +31,7 @@ __all__ = [
     "PropertyUnit",
     "NfseProperty",
     "NfseMovableGood",
+    "NfsePartnerShare",
     "NfseConstruction",
     "NfseEvent",
     "CondominiumChargeDetail",
@@ -269,6 +270,20 @@ class NfseProperty(_Model):
     units: List[PropertyUnit]
 
 
+class NfsePartnerShare(_Model):
+    """Salão-parceiro (Lei 12.592/2012): a cota de um profissional-parceiro, só em 060101 e 060201."""
+
+    cnpj: str
+    """CNPJ do profissional-parceiro."""
+    name: str
+    amount: int
+    """Cota do profissional, em centavos."""
+    document_number: str
+    """Documento da parceria (ex.: Contrato de parceria 12/2026)."""
+    document_date: str
+    """Data do documento, AAAA-MM-DD, até a competência da nota."""
+
+
 class NfseMovableGood(_Model):
     """Bem móvel alugado: locação de bens móveis (99.04.01), de 1 a 1.000 por nota."""
 
@@ -379,6 +394,7 @@ class _NfseFields(_Model):
     condominium: Optional[NfseCondominium] = None
     property: Optional[NfseProperty] = None
     movable_goods: Optional[List[NfseMovableGood]] = None
+    partner_shares: Optional[List[NfsePartnerShare]] = None
     """Bens alugados: obrigatório na locação de bens móveis (99.04.01, E0963), proibido nos outros códigos."""
     construction: Optional[NfseConstruction] = None
     event: Optional[NfseEvent] = None
