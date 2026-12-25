@@ -721,6 +721,7 @@ class CompanyUpdateInput(_Model):
     nfse_series: Optional[str] = None
     nfce_series: Optional[str] = None
     send_to_taker: Optional[bool] = None
+    ibs_cbs_regular_regime: Optional[bool] = None  # só Simples: optou pelo IBS/CBS no regime regular (LC 214, art. 41, §3º)
     whatsapp_to_taker: Optional[bool] = None
     whatsapp_to_taker_message: Optional[str] = None  # texto da mensagem ao tomador; {tomador} {empresa} {valor} {numero} {link_pdf} {link_xml}
     whatsapp_to_company: Optional[bool] = None  # cópia da nota ao WhatsApp da própria empresa (PDF e XML)
@@ -1206,6 +1207,7 @@ class Company(_Model):
     nfse_series: Optional[str] = None
     nfce_series: Optional[str] = None
     send_to_taker: Optional[bool] = None
+    ibs_cbs_regular_regime: Optional[bool] = None  # só Simples: optou pelo IBS/CBS no regime regular (LC 214, art. 41, §3º)
     whatsapp_to_taker: Optional[bool] = None
     whatsapp_to_taker_message: Optional[str] = None
     whatsapp_to_company: Optional[bool] = None
