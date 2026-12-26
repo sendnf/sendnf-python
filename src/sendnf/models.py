@@ -221,6 +221,12 @@ class Taker(_Model):
     phone: Optional[str] = None
     municipal_registration: Optional[str] = None
     """Inscrição municipal do tomador (só no Brasil, com CPF/CNPJ): de 1 a 15 letras ou números."""
+    government_entity: Optional[Literal["federal", "state", "district", "municipal", "none"]] = None
+    """O cliente é órgão público? O ente ou ``none`` (não é). Só com CNPJ no Brasil."""
+    government_in_person_waiver: Optional[bool] = None
+    """Compra presencial e com dispensa de licitação? Só com ``government_entity``."""
+    government_operation_type: Optional[Literal["supply_then_payment", "payment_then_supply", "concurrent"]] = None
+    """Quando o órgão público paga: depois do serviço, antes ou na hora. Só com ``government_entity``."""
     address: Optional[Address] = None
 
 
@@ -504,6 +510,10 @@ class NfeRecipient(_Model):
     email: Optional[str] = None
     state_registration: Optional[str] = None
     state_registration_exempt: Optional[bool] = None
+    government_entity: Optional[Literal["federal", "state", "district", "municipal", "none"]] = None
+    """O destinatário é órgão público? O ente ou ``none`` (não é). Só com CNPJ."""
+    government_in_person_waiver: Optional[bool] = None
+    """Compra presencial e com dispensa de licitação? Só com ``government_entity``."""
 
 
 class NfeCarrier(_Model):
