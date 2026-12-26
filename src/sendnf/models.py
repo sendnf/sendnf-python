@@ -514,6 +514,10 @@ class NfeRecipient(_Model):
     """O destinatário é órgão público? O ente ou ``none`` (não é). Só com CNPJ."""
     government_in_person_waiver: Optional[bool] = None
     """Compra presencial e com dispensa de licitação? Só com ``government_entity``."""
+    government_operation_type: Optional[Literal["supply_then_payment", "supply_already_paid"]] = None
+    """Quando o órgão público paga: depois da entrega ou já pagou antes dela. Só com ``government_entity``."""
+    government_previous_keys: Optional[List[str]] = None
+    """Chaves (44 dígitos) das NF-e do pagamento. Obrigatórias em ``supply_already_paid`` e só nele."""
 
 
 class NfeCarrier(_Model):
