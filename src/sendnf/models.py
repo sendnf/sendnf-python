@@ -263,11 +263,21 @@ class PropertyUnit(_Model):
     address: Optional[PropertyAddress] = None
 
 
+class CoOwnership(_Model):
+    """Locação com mais de um dono: a parte de quem emite."""
+
+    percent: float
+    """Parte de quem emite, em % (até 2 casas)."""
+    total_amount: int
+    """Valor total do aluguel, de todos os donos, em centavos."""
+
+
 class NfseProperty(_Model):
     """Imóvel: locação (99.03.xx) ou serviço com o local da operação no imóvel."""
 
     ibge_city_code: str
     units: List[PropertyUnit]
+    co_ownership: Optional[CoOwnership] = None
 
 
 class NfsePartnerShare(_Model):
