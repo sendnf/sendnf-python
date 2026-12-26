@@ -871,7 +871,7 @@ class Me(_Model):
     account_id: str
     mode: str
     role: str
-    company_id: Optional[str]
+    company_id: Optional[str] = None
 
 
 class GuideLink(_Model):
@@ -893,15 +893,15 @@ class Guide(_Model):
 class Problem(_Model):
     code: str
     message: str
-    field: Optional[str]
+    field: Optional[str] = None
     blocking: bool
-    guide: Optional[Guide]
+    guide: Optional[Guide] = None
 
 
 class AssessmentRoute(_Model):
     system: str
     """nacional ou municipal."""
-    provider: Optional[str]
+    provider: Optional[str] = None
     reason: str
 
 
@@ -928,9 +928,9 @@ class Assessment(_Model):
     """Conferência antes do envio (preview) e a que acompanha a nota emitida."""
 
     ok: bool
-    route: Optional[AssessmentRoute]
+    route: Optional[AssessmentRoute] = None
     """NFS-e: Sistema Nacional ou sistema da prefeitura. NFC-e e NF-e: None (vão à SEFAZ)."""
-    validated: Optional[str]
+    validated: Optional[str] = None
     """Até onde a nota foi validada: schema, municipal ou local."""
     problems: List[Problem]
     warnings: List[Problem]
@@ -939,13 +939,13 @@ class Assessment(_Model):
     """Valores dos tributos com os dados que a empresa informou (centavos), conferidos pela lei e pelas tabelas oficiais."""
     origins: Dict[str, ValueOrigin] = Field(default_factory=dict)
     """Origem de cada valor; chave = caminho do campo nesta resposta (totals.total, taxes.iss_rate_bp...). Só metadado."""
-    xml: Optional[str]
+    xml: Optional[str] = None
 
 
 class DocumentTaker(_Model):
-    document: Optional[str]
+    document: Optional[str] = None
     name: str
-    email: Optional[str]
+    email: Optional[str] = None
     phone: Optional[str] = None
     """Telefone do cliente da nota, quando informado na emissão."""
 
@@ -967,15 +967,15 @@ class NfeDetails(_Model):
     freight: int
     insurance: int
     other_expenses: int
-    transport: Optional[Dict[str, Any]]
-    additional_info: Optional[str]
+    transport: Optional[Dict[str, Any]] = None
+    additional_info: Optional[str] = None
 
 
 class DocumentService(_Model):
-    service_code: Optional[str]
-    nbs_code: Optional[str]
-    class_trib_code: Optional[str]
-    iss_rate: Optional[int]
+    service_code: Optional[str] = None
+    nbs_code: Optional[str] = None
+    class_trib_code: Optional[str] = None
+    iss_rate: Optional[int] = None
     service_city_code: Optional[str] = None
     iss_withheld: Optional[bool] = None
 
@@ -987,7 +987,7 @@ class RejectionCode(_Model):
 
 class RejectionAction(_Model):
     label: str
-    href: Optional[str]
+    href: Optional[str] = None
 
 
 class Rejection(_Model):
@@ -996,7 +996,7 @@ class Rejection(_Model):
     category: str
     title: str
     explanation: str
-    action: Optional[RejectionAction]
+    action: Optional[RejectionAction] = None
     auto_resend: bool
     details: List[RejectionCode]
 
@@ -1005,11 +1005,11 @@ class Cancellation(_Model):
     """Se a nota pode ser cancelada agora (NFC-e: 30 minutos depois da autorização) e o que saber antes."""
 
     allowed: bool
-    deadline: Optional[str]
-    blocked_reason: Optional[str]
+    deadline: Optional[str] = None
+    blocked_reason: Optional[str] = None
     notice: str
     substitution_allowed: bool
-    substitution_blocked_reason: Optional[str]
+    substitution_blocked_reason: Optional[str] = None
     analysis_pending_since: Optional[str] = None
     analysis_denied_at: Optional[str] = None
     analysis_denied_message: Optional[str] = None
@@ -1017,17 +1017,17 @@ class Cancellation(_Model):
 
 class LastError(_Model):
     message: str
-    at: Optional[str]
+    at: Optional[str] = None
 
 
 class DocumentUrls(_Model):
     """``pdf`` e ``xml`` pedem a chave de API. ``pdf_public`` e ``xml_public`` são links assinados que abrem no
     navegador sem login (valem até ``public_expires_at``): são os que se entregam a uma pessoa."""
 
-    pdf: Optional[str]
-    xml: Optional[str]
-    cancellation_xml: Optional[str]
-    public_query: Optional[str]
+    pdf: Optional[str] = None
+    xml: Optional[str] = None
+    cancellation_xml: Optional[str] = None
+    public_query: Optional[str] = None
     pdf_public: Optional[str] = None
     xml_public: Optional[str] = None
     public_expires_at: Optional[str] = None
@@ -1052,54 +1052,54 @@ class FiscalDocument(_Model):
     company_id: str
     status: str
     """pending, processing, authorized, rejected, contingency, blocked, failed, cancel_requested ou cancelled."""
-    reference: Optional[str]
+    reference: Optional[str] = None
     metadata: Dict[str, str]
-    series: Optional[str]
-    number: Optional[int]
-    nfse_number: Optional[str]
-    access_key: Optional[str]
-    protocol: Optional[str]
-    verification_code: Optional[str]
-    route: Optional[str]
+    series: Optional[str] = None
+    number: Optional[int] = None
+    nfse_number: Optional[str] = None
+    access_key: Optional[str] = None
+    protocol: Optional[str] = None
+    verification_code: Optional[str] = None
+    route: Optional[str] = None
     awaiting_government: Optional[bool] = None
     """Nota condominial validada, aguardando o governo liberar: sem número e sem PDF."""
     simulation: bool
     """Modo Teste: nota SIMULADA porque o ambiente de teste do governo não atende a empresa ou a cidade."""
-    simulation_notice: Optional[str]
+    simulation_notice: Optional[str] = None
     simulation_policy: str
-    failure_code: Optional[str]
+    failure_code: Optional[str] = None
     contingency: bool
     total: int
     """Centavos."""
     currency: str
-    taker: Optional[DocumentTaker]
+    taker: Optional[DocumentTaker] = None
     items: List[DocumentItem]
     nfe: Optional[NfeDetails] = None
     """Só NF-e 55."""
-    service: Optional[DocumentService]
+    service: Optional[DocumentService] = None
     """Só NFS-e."""
     competence_date: str
-    blocked_reason: Optional[str]
-    cancel_denied_reason: Optional[str]
+    blocked_reason: Optional[str] = None
+    cancel_denied_reason: Optional[str] = None
     rejections: List[RejectionCode]
-    rejection: Optional[Rejection]
-    cancellation_reason: Optional[str]
+    rejection: Optional[Rejection] = None
+    cancellation_reason: Optional[str] = None
     cancellation: Cancellation
-    substitutes_id: Optional[str]
-    substituted_by_id: Optional[str]
-    resent_from_id: Optional[str]
-    substitution_reason: Optional[str]
+    substitutes_id: Optional[str] = None
+    substituted_by_id: Optional[str] = None
+    resent_from_id: Optional[str] = None
+    substitution_reason: Optional[str] = None
     attempts: int
     max_attempts: int
-    next_attempt_at: Optional[str]
-    last_error: Optional[LastError]
+    next_attempt_at: Optional[str] = None
+    last_error: Optional[LastError] = None
     """Por que a última tentativa não chegou ao órgão (não respondeu, ou o gateway caiu)."""
     urls: DocumentUrls
     fields_not_sent: Optional[List[FieldNotSent]] = None
     """Só no detalhe da nota (e no cancelamento): o que foi preenchido e não foi para a nota; vazio quando saiu completa."""
     delivered_at: Optional[str] = None
-    authorized_at: Optional[str]
-    cancelled_at: Optional[str]
+    authorized_at: Optional[str] = None
+    cancelled_at: Optional[str] = None
     archived_at: Optional[str] = None
     created_at: str
     updated_at: str
@@ -1127,7 +1127,7 @@ class DocumentEvents(_Model):
 class CancelResult(_Model):
     status: str
     """cancelled, denied ou analysis_requested."""
-    reason: Optional[str]
+    reason: Optional[str] = None
     deadline_expired: Optional[bool] = None
     """NFS-e Nacional fora do prazo da prefeitura (E0822): cancele de novo com fiscal_analysis=True."""
     analysis_available: Optional[bool] = None
@@ -1141,11 +1141,11 @@ class SubstitutionReason(_Model):
 
 class Substitution(_Model):
     allowed: bool
-    reason: Optional[str]
+    reason: Optional[str] = None
     system: str
-    how_it_works: Optional[str]
+    how_it_works: Optional[str] = None
     reasons: List[SubstitutionReason]
-    draft: Optional[SubstitutionDraft]
+    draft: Optional[SubstitutionDraft] = None
 
 
 class SubstituteResult(FiscalDocument):
@@ -1160,31 +1160,34 @@ class RetryResult(_Model):
 class NfeCorrection(_Model):
     status: str
     """registered ou denied."""
-    sequence: Optional[int]
-    reason: Optional[str]
+    sequence: Optional[int] = None
+    reason: Optional[str] = None
 
 
 class CompanyAddress(_Model):
-    street: Optional[str]
-    number: Optional[str]
-    complement: Optional[str]
-    neighborhood: Optional[str]
-    city: Optional[str]
-    uf: Optional[str]
-    zip: Optional[str]
-    ibge_city_code: Optional[str]
+    """Endereço fiscal. O estado vem em `state`; `uf` e `ibge_city_code` ficam na empresa."""
+
+    street: Optional[str] = None
+    number: Optional[str] = None
+    complement: Optional[str] = None
+    neighborhood: Optional[str] = None
+    city: Optional[str] = None
+    uf: Optional[str] = None
+    state: Optional[str] = None
+    zip: Optional[str] = None
+    ibge_city_code: Optional[str] = None
 
 
 class CnpjPrefill(_Model):
-    legal_name: Optional[str]
-    trade_name: Optional[str]
-    tax_regime: Optional[str]
-    uf: Optional[str]
-    ibge_city_code: Optional[str]
-    address: Optional[CompanyAddress]
-    email: Optional[str]
-    phone: Optional[str]
-    cnae: Optional[str]
+    legal_name: Optional[str] = None
+    trade_name: Optional[str] = None
+    tax_regime: Optional[str] = None
+    uf: Optional[str] = None
+    ibge_city_code: Optional[str] = None
+    address: Optional[CompanyAddress] = None
+    email: Optional[str] = None
+    phone: Optional[str] = None
+    cnae: Optional[str] = None
 
 
 class CnpjRoute(AssessmentRoute):
@@ -1225,15 +1228,16 @@ class ReadinessNfce(_Model):
 
 class GovernmentTestTransmission(_Model):
     status: str
-    reason_code: Optional[str]
-    reason: Optional[str]
-    checked_at: Optional[str]
+    reason_code: Optional[str] = None
+    reason: Optional[str] = None
+    checked_at: Optional[str] = None
 
 
 class ChecklistItem(_Model):
     key: str
     ok: bool
-    required_for: List[str]
+    required_for: str
+    """nfse, nfce, both, transport ou optional."""
     message: str
     guide: Optional[Guide] = None
 
@@ -1268,8 +1272,8 @@ class Company(_Model):
     id: str
     cnpj: str
     legal_name: str
-    external_id: Optional[str]
-    metadata: Optional[Dict[str, Any]]
+    external_id: Optional[str] = None
+    metadata: Optional[Dict[str, Any]] = None
     object: Optional[str] = None
     trade_name: Optional[str] = None
     tax_regime: Optional[str] = None
@@ -1311,10 +1315,10 @@ class CompanyList(_Model):
 
 
 class CompanyTaker(_Model):
-    document: Optional[str]
+    document: Optional[str] = None
     name: str
-    email: Optional[str]
-    address: Optional[Dict[str, Optional[str]]]
+    email: Optional[str] = None
+    address: Optional[Dict[str, Optional[str]]] = None
     last_used_at: str
     notes: int
 
@@ -1335,7 +1339,7 @@ class ImportInvoiceResult(_Model):
 
 class CertificateInfo(_Model):
     subject: str
-    cnpj: Optional[str]
+    cnpj: Optional[str] = None
     not_before: str
     not_after: str
 
@@ -1347,7 +1351,7 @@ class OnboardingLink(_Model):
     url: str
     token: str
     expires_at: str
-    return_url: Optional[str]
+    return_url: Optional[str] = None
 
 
 class GoLivePlan(_Model):
@@ -1357,7 +1361,7 @@ class GoLivePlan(_Model):
     used: int
     included: int
     paid: bool
-    checkout_url: Optional[str]
+    checkout_url: Optional[str] = None
 
 
 class GoLiveProduction(_Model):
@@ -1381,18 +1385,18 @@ class GoLiveCompany(_Model):
     nfse_ready: bool
     government_proof: str
     """Resposta do governo às notas reais: provada (autorizou), recusada (com o motivo) ou sem_prova."""
-    government_refusal: Optional[GovernmentRefusal]
+    government_refusal: Optional[GovernmentRefusal] = None
     certificate_ok: bool
     certificate_tried: Optional[bool] = None
     via_proxy: bool
     """Certificado do procurador (escritório contábil): a nota de teste é dispensada."""
-    message: Optional[str]
+    message: Optional[str] = None
     test_passed: bool
     """Uma nota de teste (homologação) foi autorizada."""
-    last_test_at: Optional[str]
-    live_enabled_at: Optional[str]
+    last_test_at: Optional[str] = None
+    live_enabled_at: Optional[str] = None
     """Quando um administrador ligou as notas reais desta empresa no painel; None = chaves live respondem company_not_live."""
-    live_enabled_by: Optional[str]
+    live_enabled_by: Optional[str] = None
     production: GoLiveProduction
     state: str
     """live, ready, platform_disabled, plan_limit, needs_test ou needs_setup."""
@@ -1400,7 +1404,7 @@ class GoLiveCompany(_Model):
 
 class GoLiveSummary(_Model):
     platform_enabled: bool
-    platform_message: Optional[str]
+    platform_message: Optional[str] = None
     plan: GoLivePlan
     companies: List[GoLiveCompany]
 
@@ -1433,10 +1437,10 @@ class WebhookDelivery(_Model):
     type: str
     status: str
     attempts: int
-    response_status: Optional[int]
-    last_error: Optional[str]
+    response_status: Optional[int] = None
+    last_error: Optional[str] = None
     created_at: str
-    delivered_at: Optional[str]
+    delivered_at: Optional[str] = None
 
 
 class WebhookDeliveryList(_Model):
@@ -1456,9 +1460,9 @@ class DnsRecord(_Model):
     type: str
     name: str
     value: str
-    priority: Optional[int]
-    ttl: Optional[str]
-    status: Optional[str]
+    priority: Optional[int] = None
+    ttl: Optional[str] = None
+    status: Optional[str] = None
 
 
 class SendingDomain(_Model):
@@ -1467,8 +1471,8 @@ class SendingDomain(_Model):
     """not_started, pending, verified, failed ou temporary_failure."""
     from_: str = Field(alias="from")
     records: List[DnsRecord]
-    checked_at: Optional[str]
-    verified_at: Optional[str]
+    checked_at: Optional[str] = None
+    verified_at: Optional[str] = None
 
 
 class Branding(_Model):
@@ -1476,15 +1480,15 @@ class Branding(_Model):
 
     object: str
     enabled: bool
-    brand_name: Optional[str]
-    logo_url: Optional[str]
+    brand_name: Optional[str] = None
+    logo_url: Optional[str] = None
     logo_uploaded: bool
     primary_color: str
-    support_email: Optional[str]
-    reply_to: Optional[str]
+    support_email: Optional[str] = None
+    reply_to: Optional[str] = None
     powered_by: bool
     allowed_origins: List[str]
-    sending_domain: Optional[SendingDomain]
+    sending_domain: Optional[SendingDomain] = None
 
 
 class UsagePlan(_Model):
@@ -1507,7 +1511,7 @@ class UsageDocuments(_Model):
 class UsageCompanies(_Model):
     used: int
     active: int
-    limit: Optional[int]
+    limit: Optional[int] = None
 
 
 class UsageSummary(_Model):
@@ -1518,10 +1522,10 @@ class UsageSummary(_Model):
     documents: UsageDocuments
     companies: UsageCompanies
     estimated_amount: int
-    free_until: Optional[str]
+    free_until: Optional[str] = None
     paid: bool
-    trial_until: Optional[str]
-    paid_companies: Optional[int]
+    trial_until: Optional[str] = None
+    paid_companies: Optional[int] = None
 
 
 class UsageCounts(_Model):
@@ -1533,7 +1537,7 @@ class UsageCounts(_Model):
 
 class UsageReportRow(_Model):
     company_id: str
-    external_id: Optional[str]
+    external_id: Optional[str] = None
     cnpj: str
     name: str
     deleted: bool
@@ -1559,7 +1563,7 @@ class UsageReport(_Model):
 
 class ServiceCodeNbs(_Model):
     code: str
-    description: Optional[str]
+    description: Optional[str] = None
 
 
 class ServiceCode(_Model):

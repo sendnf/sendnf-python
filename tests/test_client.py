@@ -272,3 +272,22 @@ def test_context_manager_fecha_so_o_proprio_cliente() -> None:
     with SendNF("nt_test_1") as interno:
         pass
     assert interno._http.is_closed
+
+
+def test_empresa_com_o_endereco_e_o_checklist_que_a_api_devolve() -> None:
+    """A 0.1.0 exigia `uf` e `ibge_city_code` no endereço e `required_for` em lista: listar empresas dava erro."""
+    empresa = {
+        "id": "c1",
+        "cnpj": "11222333000181",
+        "legal_name": "Exemplo Serviços Ltda",
+        "address": {"zip": "13560000", "city": "São Carlos", "state": "SP", "number": "100", "street": "Rua das Flores", "complement": "", "neighborhood": "Centro"},
+        "readiness": {
+            "nfse": {"ready": True, "missing": []},
+            "nfce": {"ready": False, "missing": ["csc"]},
+            "checklist": [{"key": "certificate", "ok": True, "required_for": "both", "message": "Certificado A1", "guide": None}],
+        },
+    }
+    sendnf = client(lambda r: httpx.Response(200, json={"data": [empresa]}), [])
+    lida = sendnf.companies.list(include="readiness").data[0]
+    assert lida.address is not None and lida.address.state == "SP" and lida.address.uf is None
+    assert lida.readiness is not None and lida.readiness.checklist[0].required_for == "both"

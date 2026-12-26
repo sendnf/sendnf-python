@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "sendnf"
-version = "0.1.0"
+version = "0.1.1"
 description = "Cliente oficial da API do SendNF: emita NFS-e, NFC-e e NF-e (nota fiscal eletrônica) pelo seu sistema em Python, com pré-emissão, webhooks assinados e ambiente de teste."
 readme = "README.md"
 requires-python = ">=3.9"
