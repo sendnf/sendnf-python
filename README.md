@@ -241,8 +241,9 @@ sendnf.nfe.correct(nfe.id, {"text": "Corrigido o endereço de entrega: Rua das F
 
 Nota fiscal de alienação de bens imóveis (modelo 77), obrigatória a partir de 01/03/2027. Por enquanto só para contas
 liberadas: as demais recebem 404. Os códigos (`modality`, `property.species`, `instrument.type`, `payments[].method`)
-são os de 2 dígitos da Tabela de Códigos da NT 2026.001. O IBS/CBS é você quem informa: o SendNF confere o formato e a
-conta (valor = base × alíquota, em centavos) e barra a nota que não fecha.
+são os de 2 dígitos da Tabela de Códigos da NT 2026.001. A empresa que emite tem de estar entre os vendedores.
+Você informa o preço, a classificação e os redutores do imóvel; a base e os valores do IBS/CBS seguem a fórmula do
+autorizador, pelas alíquotas da data do instrumento, e voltam na prévia. Se você informar algum valor, ele precisa bater.
 
 ```python
 venda_imovel = {
@@ -254,13 +255,12 @@ venda_imovel = {
     "property": {
         "type": "1", "species": "03", "framing": "02",
         "address": {"street": "Rua das Flores", "number": "100", "ibge_city_code": "3550308", "city": "São Paulo", "uf": "SP"},
+        "from_development": False,  # não vem de incorporação nem de loteamento
     },
     "total": 50_000_000,  # R$ 500.000,00
     "instrument": {"type": "03", "date": "2027-03-02"},  # escritura pública
-    "tax": {
-        "cst": "000", "class_trib": "000001", "base": 50_000_000,
-        "ibs_uf": {"rate": 0.1, "amount": 50_000}, "ibs_mun": {"rate": 0, "amount": 0}, "cbs": {"rate": 0.9, "amount": 450_000},
-    },
+    "adjustment_reducer": {"initial": 20_000_000},  # redutor de ajuste do imóvel; {"initial": 0} = não há
+    "tax": {"cst": "200", "class_trib": "200046"},  # venda de imóvel, redução de 50%
 }
 
 previa = sendnf.nfeabi.preview(venda_imovel)  # valida sem transmitir

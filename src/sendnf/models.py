@@ -595,7 +595,7 @@ class NfeAbiParty(_Model):
     document: str
     name: str
     share_percent: Optional[Number] = None
-    """Participação em % (0 a 100): em todos ou em nenhum; a soma dá 100."""
+    """Participação em % (0 a 100): em todos ou em nenhum; a soma dá a parte do imóvel vendida (padrão 100)."""
     address: Optional[NfeAbiAddress] = None
     ibs_cbs_contributor: Optional[Literal["0", "1", "2"]] = None
 
@@ -606,7 +606,7 @@ class NfeAbiBuyer(NfeAbiParty):
 
 
 class NfeAbiRate(_Model):
-    """Alíquota em % (0,1% = 0.1) e valor do tributo em centavos (a API confere valor = base × alíquota)."""
+    """Alíquota em % (0,1% = 0.1) e valor do tributo em centavos (se informados, têm de bater com a conta da nota)."""
 
     rate: Number
     amount: int
@@ -633,6 +633,35 @@ class NfeAbiProperty(_Model):
     registration: Optional[str] = None
 
 
+class NfeAbiSoldProperty(NfeAbiProperty):
+    transferred_percent: Optional[Number] = None
+    """Quanto do imóvel está sendo vendido, em %. Padrão 100."""
+    from_development: Optional[bool] = None
+    """Vem de incorporação, loteamento ou desmembramento? Obrigatório na modalidade 01; True ainda não sai."""
+
+
+class NfeAbiAdjustmentReducer(_Model):
+    """Redutor de ajuste do imóvel (LC 214/2025, art. 257), em centavos já corrigidos; initial=0 diz que não há."""
+
+    initial: Optional[int] = None
+    itbi: Optional[int] = None
+    laudemio: Optional[int] = None
+    contributions: Optional[int] = None
+
+
+class NfeAbiExchange(_Model):
+    """Torna da permuta de imóveis (naturezas 13 e 14)."""
+
+    amount: int
+    properties: List[NfeAbiProperty]
+
+
+class NfeAbiBroker(_Model):
+    document: str
+    name: str
+    amount: int
+
+
 class NfeAbiInstrument(_Model):
     type: str
     date: str
@@ -640,7 +669,7 @@ class NfeAbiInstrument(_Model):
 
 
 class NfeAbiTax(_Model):
-    """IBS/CBS informado por você: com tributação, base, ibs_uf, ibs_mun e cbs juntos."""
+    """Classificação do IBS/CBS (venda de imóvel: 200 e 200046). Base e valores são opcionais e têm de bater."""
 
     cst: str
     class_trib: str
@@ -663,11 +692,16 @@ class NfeAbiInput(_Model):
     modality: NfeAbiModality
     sellers: List[NfeAbiParty]
     buyers: List[NfeAbiBuyer]
-    property: NfeAbiProperty
+    property: NfeAbiSoldProperty
     total: int
     """Valor total da operação em centavos."""
     instrument: NfeAbiInstrument
     tax: NfeAbiTax
+    issuer_role: Optional[Literal["seller", "buyer", "auctioneer"]] = None
+    adjustment_reducer: Optional[NfeAbiAdjustmentReducer] = None
+    social_reducer: Optional[int] = None
+    exchange: Optional[NfeAbiExchange] = None
+    brokers: Optional[List[NfeAbiBroker]] = None
     reference: Optional[str] = None
     metadata: Optional[Dict[str, str]] = None
     series: Optional[str] = None
