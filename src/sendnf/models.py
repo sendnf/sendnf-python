@@ -637,7 +637,30 @@ class NfeAbiSoldProperty(NfeAbiProperty):
     transferred_percent: Optional[Number] = None
     """Quanto do imóvel está sendo vendido, em %. Padrão 100."""
     from_development: Optional[bool] = None
-    """Vem de incorporação, loteamento ou desmembramento? Obrigatório na modalidade 01; True ainda não sai."""
+    """Vem de incorporação, loteamento ou desmembramento? Obrigatório na modalidade 01; com True, informe development."""
+
+
+class NfeAbiPlannedInstallment(_Model):
+    type: Literal[
+        "Sinal", "Entrada", "Mensal", "Bimestral", "Trimestral", "Quadrimestral",
+        "Semestral", "Anual", "Isolada", "Chaves/entrega", "Saldo residual", "Associativo",
+    ]
+    count: int
+    description: Optional[str] = None
+
+
+class NfeAbiDevelopment(_Model):
+    """Venda de incorporação ou loteamento: a nota sai sem imposto (820 e 820005) e o IBS e a CBS vão em cada parcela paga."""
+
+    kind: Literal["incorporation", "subdivision"]
+    special_regime: bool
+    """Optou pelo regime especial de alíquota fixa? Com True a nota para."""
+    cnpj: Optional[str] = None
+    cno: Optional[str] = None
+    """Na incorporação, o CNO ou o CIB da obra é obrigatório."""
+    cib: Optional[str] = None
+    installments: Optional[List[NfeAbiPlannedInstallment]] = None
+    """Parcelas previstas: obrigatório na incorporação, não vai no loteamento."""
 
 
 class NfeAbiAdjustmentReducer(_Model):
@@ -697,6 +720,7 @@ class NfeAbiInput(_Model):
     """Valor total da operação em centavos."""
     instrument: NfeAbiInstrument
     tax: NfeAbiTax
+    development: Optional[NfeAbiDevelopment] = None
     issuer_role: Optional[Literal["seller", "buyer", "auctioneer"]] = None
     adjustment_reducer: Optional[NfeAbiAdjustmentReducer] = None
     social_reducer: Optional[int] = None
