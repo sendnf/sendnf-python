@@ -424,6 +424,8 @@ class _NfseFields(_Model):
     iss_rate: Optional[int] = None
     """Alíquota do ISS em centésimos de % (200 = 2%)."""
     service_city_code: Optional[str] = None
+    cnae: Optional[str] = None
+    """CNAE da atividade desta nota (7 dígitos), quando é uma atividade secundária; sem ele, o do cadastro."""
     competence_date: Optional[str] = None
     """AAAA-MM-DD; padrão: hoje."""
     retentions: Optional[NfseRetentions] = None
