@@ -810,6 +810,8 @@ class CompanyUpdateInput(_Model):
     ibs_cbs: Optional[CompanyIbsCbs] = None
     municipal_service_code: Optional[str] = None
     default_iss_rate: Optional[int] = None
+    iss_special_regime: Optional[str] = None
+    """Regime especial do ISS: "0" nenhum, "6" sociedade de profissionais (ISS fixo); os outros códigos são os do Sistema Nacional."""
     simples_rate: Optional[int] = None
     nfse_series: Optional[str] = None
     nfce_series: Optional[str] = None
@@ -1303,6 +1305,8 @@ class Company(_Model):
     default_nbs_code: Optional[str] = None
     municipal_service_code: Optional[str] = None
     default_iss_rate: Optional[int] = None
+    iss_special_regime: Optional[str] = None
+    """Regime especial do ISS: "0" nenhum, "6" sociedade de profissionais (ISS fixo); os outros códigos são os do Sistema Nacional."""
     nfse_series: Optional[str] = None
     nfce_series: Optional[str] = None
     send_to_taker: Optional[bool] = None
