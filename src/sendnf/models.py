@@ -125,6 +125,7 @@ __all__ = [
     "CompanyList",
     "CompanyTaker",
     "CompanyTakers",
+    "TakerService",
     "SaveTakersInput",
     "SaveTakersResult",
     "SavedTakerError",
@@ -1331,6 +1332,11 @@ class CompanyList(_Model):
     data: List[Company]
 
 
+class TakerService(_Model):
+    service_code: str
+    iss_withheld: bool
+
+
 class CompanyTaker(_Model):
     document: Optional[str] = None
     name: str
@@ -1344,6 +1350,10 @@ class CompanyTaker(_Model):
     notes: int
     saved: Optional[bool] = None
     """Está no cadastro de clientes da empresa."""
+    iss_withheld: Optional[bool] = None
+    """O cliente retém o ISS, conforme o cadastro; None = não definido."""
+    services: List[TakerService] = Field(default_factory=list)
+    """Por serviço, se o ISS foi retido na última NFS-e autorizada para ele (até 20)."""
 
 
 class CompanyTakers(_Model):
@@ -1356,6 +1366,8 @@ class SavedTakerInput(_Model):
     email: Optional[str] = None
     cc_emails: Optional[List[str]] = None
     address: Optional[Dict[str, Any]] = None
+    iss_withheld: Optional[bool] = None
+    """O cliente retém o ISS? Só CNPJ; None limpa."""
 
 
 class SaveTakersInput(_Model):
