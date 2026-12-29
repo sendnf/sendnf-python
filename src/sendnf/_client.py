@@ -20,6 +20,8 @@ from .models import (
     CompanyCreateInput,
     CompanyList,
     CompanyTakers,
+    SaveTakersInput,
+    SaveTakersResult,
     CompanyUpdateInput,
     CreatedWebhook,
     DocumentEvents,
@@ -258,6 +260,14 @@ class _Companies(_Namespace):
     def takers(self, id: str, *, q: Optional[str] = None, limit: Optional[int] = None) -> CompanyTakers:
         """Clientes (tomadores) das notas da empresa, mais recentes primeiro: pelo começo do CPF/CNPJ ou parte do nome."""
         return self._client._call(CompanyTakers, "GET", f"/v1/companies/{_seg(id)}/takers", query={"q": q, "limit": limit})
+
+    def save_takers(self, id: str, input: Union[SaveTakersInput, Mapping[str, Any]]) -> SaveTakersResult:
+        """Cadastra clientes antes da primeira nota (até 50): só o CNPJ basta; CPF precisa do nome."""
+        return self._client._call(SaveTakersResult, "POST", f"/v1/companies/{_seg(id)}/takers", input)
+
+    def delete_taker(self, id: str, document: str) -> None:
+        """Tira o cliente do cadastro. As notas já emitidas não mudam."""
+        self._client.request("DELETE", f"/v1/companies/{_seg(id)}/takers/{_seg(document)}")
 
     def import_invoice(
         self, input: Union[str, ImportInvoiceInput, Mapping[str, Any]], company_id: Optional[str] = None

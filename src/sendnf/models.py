@@ -125,6 +125,11 @@ __all__ = [
     "CompanyList",
     "CompanyTaker",
     "CompanyTakers",
+    "SaveTakersInput",
+    "SaveTakersResult",
+    "SavedTakerError",
+    "SavedTakerInput",
+    "SavedTakerItem",
     "ImportInvoiceResult",
     "CertificateInfo",
     "OnboardingLink",
@@ -218,6 +223,8 @@ class Taker(_Model):
     """Cliente no exterior sem NIF: 1 = dispensado do NIF, 2 = o país não exige."""
     email: Optional[str] = None
     """Se informado, o SendNF envia o PDF e o XML para este e-mail."""
+    cc_emails: Optional[List[str]] = None
+    """Outros e-mails do cliente que também recebem o PDF e o XML (até 10). Só ``email`` vai escrito na nota; sem ``email``, o primeiro desta lista toma o lugar dele."""
     phone: Optional[str] = None
     municipal_registration: Optional[str] = None
     """Inscrição municipal do tomador (só no Brasil, com CPF/CNPJ): de 1 a 15 letras ou números."""
@@ -510,6 +517,8 @@ class NfeRecipient(_Model):
     name: str
     address: NfeRecipientAddress
     email: Optional[str] = None
+    cc_emails: Optional[List[str]] = None
+    """Outros e-mails do destinatário que também recebem o DANFE e o XML (até 10). Só ``email`` vai escrito na nota."""
     state_registration: Optional[str] = None
     state_registration_exempt: Optional[bool] = None
     government_entity: Optional[Literal["federal", "state", "district", "municipal", "none"]] = None
@@ -948,6 +957,8 @@ class DocumentTaker(_Model):
     document: Optional[str] = None
     name: str
     email: Optional[str] = None
+    cc_emails: Optional[List[str]] = None
+    """Outros e-mails que receberam o PDF e o XML, quando houver."""
     phone: Optional[str] = None
     """Telefone do cliente da nota, quando informado na emissão."""
 
@@ -1320,13 +1331,51 @@ class CompanyTaker(_Model):
     document: Optional[str] = None
     name: str
     email: Optional[str] = None
+    emails: List[str] = Field(default_factory=list)
+    """Todos os e-mails já usados com o cliente, o mais recente primeiro (até 20)."""
+    cc_emails: List[str] = Field(default_factory=list)
+    """As cópias da última nota para ele."""
     address: Optional[Dict[str, Optional[str]]] = None
     last_used_at: str
     notes: int
+    saved: Optional[bool] = None
+    """Está no cadastro de clientes da empresa."""
 
 
 class CompanyTakers(_Model):
     data: List[CompanyTaker]
+
+
+class SavedTakerInput(_Model):
+    document: str
+    name: Optional[str] = None
+    email: Optional[str] = None
+    cc_emails: Optional[List[str]] = None
+    address: Optional[Dict[str, Any]] = None
+
+
+class SaveTakersInput(_Model):
+    takers: List[SavedTakerInput]
+
+
+class SavedTakerError(_Model):
+    code: str
+    message: str
+    field: Optional[str] = None
+
+
+class SavedTakerItem(_Model):
+    index: int
+    document: Optional[str] = None
+    status: str
+    name: Optional[str] = None
+    error: Optional[SavedTakerError] = None
+
+
+class SaveTakersResult(_Model):
+    saved: int
+    failed: int
+    results: List[SavedTakerItem]
 
 
 class ImportInvoiceResult(_Model):
