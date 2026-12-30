@@ -457,12 +457,20 @@ class NfceCustomer(_Model):
 class NfceItem(Line):
     ncm: str
     code: Optional[str] = None
+    unit: Optional[str] = None
     cfop: Optional[str] = None
     csosn: Optional[str] = None
     origin: Optional[int] = None
     cest: Optional[str] = None
     gtin: Optional[str] = None
     class_trib_code: Optional[str] = None
+    icms_cst: Optional[str] = None
+    icms_rate: Optional[Number] = None
+    icms_base_reduction: Optional[Number] = None
+    pis_cst: Optional[str] = None
+    pis_rate: Optional[Number] = None
+    cofins_cst: Optional[str] = None
+    cofins_rate: Optional[Number] = None
 
 
 class NfceInput(_Model):
@@ -493,6 +501,7 @@ class NfeItem(Line):
     icms_cst: Optional[str] = None
     icms_rate: Optional[Number] = None
     icms_base_reduction: Optional[Number] = None
+    icms_credit_rate: Optional[Number] = None
     pis_cst: Optional[str] = None
     pis_rate: Optional[Number] = None
     cofins_cst: Optional[str] = None
