@@ -452,6 +452,8 @@ class Payment(_Model):
 class NfceCustomer(_Model):
     document: str
     name: str
+    email: Optional[str] = None
+    cc_emails: Optional[List[str]] = None
 
 
 class NfceItem(Line):
